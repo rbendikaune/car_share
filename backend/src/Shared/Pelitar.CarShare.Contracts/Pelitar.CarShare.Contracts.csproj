@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Pure contract records. Framework/nullable/implicit usings from Directory.Build.props -->
+
+</Project>

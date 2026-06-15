@@ -1,0 +1,24 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Orchestrator/">
+    <Project Path="src/Orchestrator/Pelitar.CarShare.Orchestrator/Pelitar.CarShare.Orchestrator.csproj" />
+  </Folder>
+  <Folder Name="/src/Bff/">
+    <Project Path="src/Bff/Pelitar.CarShare.Web/Pelitar.CarShare.Web.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/Fleet/">
+    <Project Path="src/Services/Fleet/Pelitar.CarShare.Fleet/Pelitar.CarShare.Fleet.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/FleetCapacity/">
+    <Project Path="src/Services/FleetCapacity/Pelitar.CarShare.FleetCapacity/Pelitar.CarShare.FleetCapacity.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Identity/">
+    <Project Path="src/Services/Identity/Pelitar.CarShare.Identity/Pelitar.CarShare.Identity.csproj" />
+  </Folder>
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/Pelitar.CarShare.Contracts/Pelitar.CarShare.Contracts.csproj" />
+    <Project Path="src/Shared/Pelitar.CarShare.Infrastructure/Pelitar.CarShare.Infrastructure.csproj" />
+    <Project Path="src/Shared/Pelitar.CarShare.SharedKernel/Pelitar.CarShare.SharedKernel.csproj" />
+  </Folder>
+</Solution>

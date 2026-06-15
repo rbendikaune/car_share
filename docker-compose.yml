@@ -1,0 +1,56 @@
+# Pelitar Car Share — local development dependencies.
+# All container data is bind-mounted under ./local/<serviceName> (git-ignored).
+# Start with:  docker compose up -d
+name: pelitar-carshare
+
+services:
+  postgres:
+    # TimescaleDB HA image (handoff: Timescale as the main data store).
+    image: timescale/timescaledb-ha:pg17
+    container_name: carshare-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-carshare}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-carshare}
+      POSTGRES_DB: ${POSTGRES_DB:-carshare}
+      PGDATA: /home/postgres/pgdata/data
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - ./local/postgres:/home/postgres/pgdata
+      - ./docker/init-db.sql:/docker-entrypoint-initdb.d/10-init-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-carshare} -d ${POSTGRES_DB:-carshare}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    container_name: carshare-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - ./local/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    container_name: carshare-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-carshare}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-carshare}
+    ports:
+      - "${RABBITMQ_PORT:-5672}:5672"
+      - "${RABBITMQ_MGMT_PORT:-15672}:15672"
+    volumes:
+      - ./local/rabbitmq:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 20

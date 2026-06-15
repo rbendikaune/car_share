@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <!-- Dev-only tool: never published/containerised -->
+    <IsPublishable>false</IsPublishable>
+    <UserSecretsId>pelitar-carshare-orchestrator</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Update="orchestrator.config.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Bundle the Vite dashboard into wwwroot. Pass -p:SkipClientBuild=true for fast .NET-only builds. -->
+  <Target Name="BuildOrchestratorClient" BeforeTargets="BeforeBuild"
+          Condition="'$(SkipClientBuild)' != 'true' and Exists('ClientApp/package.json')">
+    <Message Importance="high" Text="Building orchestrator dashboard (Vite)…" />
+    <Exec Command="npm install" WorkingDirectory="ClientApp" Condition="!Exists('ClientApp/node_modules')" />
+    <Exec Command="npm run build" WorkingDirectory="ClientApp" />
+  </Target>
+
+  <ItemGroup Label="OTLP protobuf message codegen (messages only, no gRPC stubs)">
+    <PackageReference Include="Google.Protobuf" />
+    <PackageReference Include="Grpc.Tools" PrivateAssets="all" />
+    <Protobuf Include="Protos\**\*.proto" GrpcServices="None" ProtoRoot="Protos" />
+  </ItemGroup>
+
+</Project>

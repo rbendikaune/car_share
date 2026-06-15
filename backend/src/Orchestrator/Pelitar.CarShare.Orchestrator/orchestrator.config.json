@@ -1,0 +1,34 @@
+{
+  "Orchestrator": {
+    "Services": [
+      {
+        "Name": "identity",
+        "Project": "backend/src/Services/Identity/Pelitar.CarShare.Identity",
+        "LaunchProfile": "dev",
+        "Watch": true,
+        "Url": "https://localhost:7001"
+      },
+      {
+        "Name": "fleet",
+        "Project": "backend/src/Services/Fleet/Pelitar.CarShare.Fleet",
+        "LaunchProfile": "dev",
+        "Watch": true,
+        "Url": "https://localhost:7002"
+      },
+      {
+        "Name": "fleetcapacity",
+        "Project": "backend/src/Services/FleetCapacity/Pelitar.CarShare.FleetCapacity",
+        "LaunchProfile": "dev",
+        "Watch": true,
+        "Url": "https://localhost:7003"
+      },
+      {
+        "Name": "bff",
+        "Project": "backend/src/Bff/Pelitar.CarShare.Web",
+        "LaunchProfile": "dev",
+        "Watch": true,
+        "Url": "https://localhost:7000"
+      }
+    ]
+  }
+}

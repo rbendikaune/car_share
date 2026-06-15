@@ -1,0 +1,5 @@
+# Local dev overrides (auto-merged by docker compose).
+# Postgres runs as root to bypass bind-mount permission issues on ./local/postgres.
+services:
+  postgres:
+    user: root

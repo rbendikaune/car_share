@@ -1,0 +1,22 @@
+# Local container data + dev certificates (everything runtime-generated)
+local/
+
+# Environment
+.env
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# Node / frontend
+node_modules/
+.nuxt/
+.output/
+dist/
+.vite/
+
+# OS
+.DS_Store
+Thumbs.db

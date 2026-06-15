@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Framework, nullable, implicit usings come from Directory.Build.props -->
+
+</Project>

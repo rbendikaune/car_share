@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pelitar Car Share · Dev Orchestrator</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; background: #0b1120; color: #e2e8f0; }
+    header { padding: .75rem 1.25rem; background: #111827; border-bottom: 1px solid #1f2937; display: flex; align-items: center; gap: 1rem; }
+    header h1 { font-size: 1rem; margin: 0; font-weight: 700; letter-spacing: .02em; }
+    header .conn { font-size: .75rem; padding: .15rem .5rem; border-radius: 999px; background: #1f2937; }
+    header .conn.up { background: #064e3b; color: #6ee7b7; }
+    .toolbar { margin-left: auto; display: flex; gap: .5rem; }
+    button { font: inherit; font-size: .8rem; padding: .35rem .7rem; border: 1px solid #334155; border-radius: 6px; background: #1e293b; color: #e2e8f0; cursor: pointer; }
+    button:hover { background: #334155; }
+    button.danger { border-color: #7f1d1d; }
+    main { display: grid; grid-template-columns: 320px 1fr 1fr; gap: 0; height: calc(100vh - 53px); }
+    section { border-right: 1px solid #1f2937; display: flex; flex-direction: column; min-height: 0; }
+    section h2 { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: #94a3b8; margin: 0; padding: .6rem 1rem; border-bottom: 1px solid #1f2937; position: sticky; top: 0; background: #0b1120; }
+    .scroll { overflow: auto; flex: 1; min-height: 0; }
+    .svc { padding: .6rem 1rem; border-bottom: 1px solid #131c2e; }
+    .svc .row { display: flex; align-items: center; gap: .5rem; }
+    .svc .name { font-weight: 700; }
+    .svc .state { font-size: .7rem; padding: .1rem .45rem; border-radius: 999px; background: #1f2937; margin-left: auto; }
+    .svc .state.Running { background: #064e3b; color: #6ee7b7; }
+    .svc .state.Stopped { background: #334155; color: #cbd5e1; }
+    .svc .state.Starting { background: #78350f; color: #fcd34d; }
+    .svc .state.Faulted { background: #7f1d1d; color: #fca5a5; }
+    .svc .actions { display: flex; gap: .3rem; margin-top: .45rem; }
+    .svc .actions button { padding: .2rem .5rem; font-size: .7rem; }
+    .svc a { color: #818cf8; font-size: .7rem; text-decoration: none; }
+    .log { padding: .15rem 1rem; font-size: .72rem; white-space: pre-wrap; word-break: break-word; border-bottom: 1px solid #0e1626; line-height: 1.35; }
+    .log .svc-tag { color: #38bdf8; }
+    .log.err .svc-tag, .log.err { color: #fca5a5; }
+    .log .ts { color: #475569; }
+    .trace { padding: .5rem 1rem; border-bottom: 1px solid #131c2e; font-size: .72rem; }
+    .trace .tid { color: #a78bfa; }
+    .trace .rid { color: #fbbf24; }
+    .trace .span { display: flex; gap: .5rem; padding: .12rem 0; padding-left: var(--depth, 0); }
+    .trace .span .nm { color: #e2e8f0; }
+    .trace .span .meta { color: #64748b; margin-left: auto; white-space: nowrap; }
+    .filter { padding: .4rem 1rem; border-bottom: 1px solid #1f2937; }
+    .filter input { width: 100%; background: #0f172a; border: 1px solid #334155; color: #e2e8f0; border-radius: 6px; padding: .3rem .5rem; font: inherit; font-size: .75rem; }
+    .empty { padding: 1rem; color: #475569; font-size: .8rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⚙ Pelitar Car Share — Dev Orchestrator</h1>
+    <span id="conn" class="conn">connecting…</span>
+    <div class="toolbar">
+      <button id="start-all">▶ Start all</button>
+      <button id="stop-all" class="danger">■ Stop all</button>
+    </div>
+  </header>
+  <main>
+    <section>
+      <h2>Services</h2>
+      <div id="services" class="scroll"></div>
+    </section>
+    <section>
+      <h2>Logs</h2>
+      <div class="filter"><input id="log-filter" placeholder="filter logs (service or text)…" /></div>
+      <div id="logs" class="scroll"></div>
+    </section>
+    <section style="border-right:0">
+      <h2>Traces &amp; Telemetry (by request id)</h2>
+      <div id="traces" class="scroll"></div>
+    </section>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
